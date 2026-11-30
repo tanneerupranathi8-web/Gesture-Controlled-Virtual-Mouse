@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesture Controlled Virtual Mouse</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Gesture Controlled Virtual Mouse</h1>
+            <p>Control your cursor using hand gestures.</p>
+        </header>
+
+        <section class="camera-card">
+            <div class="camera-container">
+                <video id="video" autoplay muted playsinline></video>
+
+                <div id="camera-placeholder" class="placeholder">
+                    <span class="camera-icon">📷</span>
+                    <p>Click START to activate your camera</p>
+                </div>
+            </div>
+
+            <div class="status-row">
+                <span>Camera</span>
+                <strong id="camera-status">Camera Off</strong>
+            </div>
+
+            <div class="status-row">
+                <span>Current Gesture</span>
+                <strong id="gesture">Waiting...</strong>
+            </div>
+
+            <div class="status-row">
+                <span>Mouse Status</span>
+                <strong id="mouse-status">Stopped</strong>
+            </div>
+
+            <div class="status-row">
+                <span>System Status</span>
+                <strong>
+                    <span id="system-dot" class="dot"></span>
+                    <span id="system-status">System Offline</span>
+                </strong>
+            </div>
+
+            <div class="buttons">
+                <button id="start-btn" class="start-btn">▶ START</button>
+                <button id="stop-btn" class="stop-btn">■ STOP</button>
+            </div>
+        </section>
+
+        <section class="instructions">
+            <h2>How to use</h2>
+            <ul>
+                <li><b>Move:</b> Raise only your index finger.</li>
+                <li><b>Left click:</b> Pinch thumb and index while keeping the other fingers raised.</li>
+                <li><b>Right click:</b> Raise index and middle fingers only.</li>
+                <li><b>Drag:</b> Make a closed fist, then move your hand.</li>
+                <li><b>Stop:</b> Click STOP to release the mouse and close the camera.</li>
+            </ul>
+            <p class="note">
+                Allow camera access when your browser asks.
+                MediaPipe needs an internet connection to load its model files.
+            </p>
+        </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

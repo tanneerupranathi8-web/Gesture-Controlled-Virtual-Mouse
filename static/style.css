@@ -1,0 +1,159 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 24px;
+    font-family: Arial, sans-serif;
+    color: #252525;
+    background: #f3f5f9;
+}
+
+.container {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+header p {
+    color: #626b78;
+}
+
+.camera-card,
+.instructions {
+    background: #fff;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.07);
+    margin-bottom: 20px;
+}
+
+.camera-container {
+    width: 100%;
+    min-height: 260px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #e9edf2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#video {
+    display: none;
+    width: 100%;
+    max-height: 480px;
+    object-fit: contain;
+    transform: scaleX(-1);
+}
+
+.placeholder {
+    min-height: 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #687386;
+    text-align: center;
+    padding: 20px;
+}
+
+.camera-icon {
+    font-size: 40px;
+}
+
+.status-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 2px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.status-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #9ca3af;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.buttons {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: bold;
+    color: white;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.start-btn {
+    background: #2563eb;
+}
+
+.stop-btn {
+    background: #dc3545;
+}
+
+.instructions h2 {
+    margin-top: 0;
+}
+
+.instructions li {
+    margin: 12px 0;
+    line-height: 1.5;
+}
+
+.note {
+    padding: 12px;
+    border-radius: 8px;
+    background: #f4f6fa;
+    color: #596273;
+    line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .camera-card,
+    .instructions {
+        padding: 15px;
+    }
+}
